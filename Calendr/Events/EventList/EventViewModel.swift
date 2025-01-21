@@ -151,6 +151,16 @@ class EventViewModel {
                 formatter.timeStyle = .short
                 formatter.calendar = dateProvider.calendar
 
+                // The `string(from:, to:)` method of `DateIntervalFormatter` behaves as follows
+                // when the language is set to Japanese:
+                // - If `start` and `end` are the same: "14:30"
+                // - If `start` and `end` are different: "14時00分〜15時30分"
+                // To return the format "14:30 - 15:30" when `start` and `end` are different,
+                // set the locale to `en_JP`.
+                if formatter.locale.identifier.contains("ja") {
+                    formatter.locale = Locale(identifier: "en_JP")
+                }
+
                 let end: Date
 
                 if event.type.isReminder {
